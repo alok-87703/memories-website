@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Website | Home</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Memory Website home">Memory Website</a>
+    <nav aria-label="Sections">
+      <a href="#upload">Upload</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#notes">Notes</a>
+    </nav>
+    <div class="header-actions">
+      <span class="admin-badge" data-admin-badge hidden>Admin</span>
+      <button class="secondary-button" type="button" data-logout>Log out</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="home-hero">
+      <div>
+        <p class="eyebrow">Welcome back, <span data-friend-name>friend</span></p>
+        <h1>Our favorite days, kept private.</h1>
+        <p>A quiet gallery for photos that belong only to us. Every image is loaded through the secure backend proxy, and deleting one takes both approvals.</p>
+      </div>
+    </section>
+
+    <p class="status-line" data-status role="status" aria-live="polite"></p>
+
+    <section class="upload-section" id="upload" data-upload-section hidden>
+      <div class="section-heading">
+        <p class="eyebrow">Admin upload</p>
+        <h2>Add a photo memory</h2>
+      </div>
+
+      <form class="upload-card" data-photo-form>
+        <label class="file-picker">
+          <span class="file-picker__label">Image file</span>
+          <input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" data-photo-input required>
+          <span class="file-picker__surface" data-file-name>Choose a JPG, PNG, or WEBP under 5MB</span>
+        </label>
+
+        <div class="form-grid">
+          <label>
+            Title
+            <input type="text" name="title" maxlength="140" placeholder="A tiny sentence for this day" data-title-input required>
+          </label>
+
+          <label>
+            Date
+            <input type="date" name="date" data-date-input required>
+          </label>
+        </div>
+
+        <button class="primary-button upload-button" type="submit" data-upload-submit>
+          <span data-upload-label>Upload Photo</span>
+          <span class="button-spinner" data-upload-spinner hidden></span>
+        </button>
+      </form>
+    </section>
+
+    <section class="upload-section viewer-upload-note" data-viewer-note hidden>
+      <div class="section-heading">
+        <p class="eyebrow">Private viewing</p>
+        <h2>Your memories are ready to view</h2>
+      </div>
+      <p class="soft-note">Only the admin account can upload new photos. Both of you can request deletion when a memory should be removed.</p>
+    </section>
+
+    <section class="content-section" id="gallery">
+      <div class="section-heading section-heading--split">
+        <div>
+          <p class="eyebrow">Memory gallery</p>
+          <h2>Photos with little captions</h2>
+        </div>
+        <button class="secondary-button" type="button" data-refresh-gallery>Refresh</button>
+      </div>
+
+      <div class="gallery-grid" data-gallery aria-live="polite"></div>
+    </section>
+
+    <section class="content-section notes-section" id="notes">
+      <div class="section-heading">
+        <p class="eyebrow">Secret notes</p>
+        <h2>Small things, safely kept</h2>
+      </div>
+      <div class="note-panel">
+        <p>This page now keeps photo upload, viewing, and deletion on the secured backend path. The gallery never renders Cloudinary URLs directly.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
